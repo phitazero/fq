@@ -144,9 +144,11 @@ impl FromStr for ParsedRecipe {
 
 		let n_output: u16 = caps
 			.name("n_output")
-			.unwrap()
-			.as_str()
-			.parse()?;
+			.as_ref()
+			.map(Match::as_str)
+			.map(str::parse::<u16>)
+			.transpose()?
+			.unwrap_or(1);
 
 		let output: Material = caps
 			.name("output")
