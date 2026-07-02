@@ -1,7 +1,9 @@
 mod parse;
 mod types;
 mod recipe;
+mod tree;
 
+use tree::Node;
 use types::Plan;
 use anyhow::{anyhow, Context};
 use std::io::Read;
@@ -19,6 +21,14 @@ fn main() -> anyhow::Result<()> {
 
 	let plan: Plan = content.parse()
 		.context("couldn't parse plan")?;
+
+	let tree = if plan.root != plan.constraint.material {
+		unimplemented!("source material constraints")
+	} else {
+		Node::resolve(plan.constraint, &plan.recipes)
+	};
+
+	dbg!(tree);
 
 	Ok(())
 }

@@ -17,7 +17,7 @@ impl From<String> for Material {
 	}
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, derive_more::Mul)]
 pub struct MaterialRate {
 	pub material: Material,
 	pub n_per_sec: f64,

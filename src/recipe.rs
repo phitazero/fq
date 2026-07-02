@@ -1,11 +1,11 @@
 use crate::types::{Ingredient, Machine, MaterialRate, Multipliers};
 
 /// Input rates and # machines to get 1/s of output
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct NormalizedRecipe {
-	input_rates: Vec<MaterialRate>,
-	machine: Machine,
-	n_machines: f64,
+	pub input_rates: Vec<MaterialRate>,
+	pub machine: Machine,
+	pub n_machines: f64,
 }
 
 impl NormalizedRecipe {
