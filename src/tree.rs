@@ -1,4 +1,4 @@
-use crate::types::{Machine, Material, MaterialRate};
+use crate::types::{Machine, Material, MaterialRate, Multipliers, SupplementaryDisplayInfo};
 use crate::recipe::NormalizedRecipe;
 use std::collections::HashMap;
 
@@ -14,6 +14,7 @@ pub struct ProduceNode {
 	children: Vec<Node>,
 	machine: Machine,
 	n_machines: f64,
+	display_info: SupplementaryDisplayInfo,
 }
 
 impl Node {
@@ -25,7 +26,8 @@ impl Node {
 			let NormalizedRecipe {
 				input_rates,
 				machine,
-				n_machines
+				n_machines,
+				display_info,
 			} = (*recipe).clone();
 
 			let n_machines = n_machines * rate.n_per_sec;
@@ -39,7 +41,8 @@ impl Node {
 				output_rate: rate,
 				children,
 				machine,
-				n_machines
+				n_machines,
+				display_info,
 			})
 		} else {
 			Self::Source(rate)

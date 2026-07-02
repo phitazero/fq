@@ -41,7 +41,7 @@ pub struct Ingredient {
 	pub amount: u16,
 }
 
-#[derive(Debug, derive_more::Mul)]
+#[derive(Debug, Clone, derive_more::Mul)]
 #[mul(forward)]
 pub struct Multipliers {
 	pub speed: f64,
@@ -94,4 +94,10 @@ impl Machine {
 			Machine::Centrifuge => Multipliers::new(1.0, 1.0),
 		}
 	}
+}
+
+#[derive(Debug, Clone)]
+pub struct SupplementaryDisplayInfo {
+	pub extra_mults: Multipliers,
+	pub n_equiv: f64,
 }
