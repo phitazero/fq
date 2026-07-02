@@ -1,4 +1,4 @@
-use crate::types::{Ingredient, Machine, Material, MaterialRate, Multipliers, Source};
+use crate::types::{Ingredient, Machine, Material, MaterialRate, Multipliers, Plan};
 use crate::recipe::NormalizedRecipe;
 use anyhow::{anyhow, Context};
 use regex::{Match, Regex};
@@ -11,7 +11,7 @@ static RECIPE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\s*(?P<n_outp
 static INGREDIENT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?P<amount>\d+)\s*(?P<material>[A-Za-z_][A-Za-z0-9_]*)").unwrap());
 static MATERIAL_RATE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\s*(?P<amount>(?:[0-9]*\.)?[0-9]+)\s*(?P<material>[A-Za-z_][A-Za-z0-9_]*)\s*\/\s*(?P<time_unit>s|min)\s*$").unwrap());
 
-impl FromStr for Source {
+impl FromStr for Plan {
 	type Err = anyhow::Error;
 
 	fn from_str(s: &str) -> Result<Self, Self::Err> {

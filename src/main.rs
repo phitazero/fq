@@ -2,7 +2,7 @@ mod parse;
 mod types;
 mod recipe;
 
-use types::Source;
+use types::Plan;
 use anyhow::{anyhow, Context};
 use std::io::Read;
 use std::fs;
@@ -17,8 +17,8 @@ fn main() -> anyhow::Result<()> {
 		.read_to_string(&mut content)
 		.context("couldn't read file")?;
 
-	let source: Source = content.parse()
-		.context("couldn't parse source")?;
+	let plan: Plan = content.parse()
+		.context("couldn't parse plan")?;
 
 	Ok(())
 }

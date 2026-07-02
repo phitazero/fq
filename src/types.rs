@@ -55,7 +55,7 @@ impl Multipliers {
 }
 
 #[derive(Debug)]
-pub struct Source {
+pub struct Plan {
 	pub root: Material,
 	pub constraint: MaterialRate,
 	pub recipes: HashMap<Material, NormalizedRecipe>
