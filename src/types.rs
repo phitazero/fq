@@ -1,10 +1,10 @@
 use crate::recipe::NormalizedRecipe;
-use std::ops::Mul;
+use std::ops::{Mul, AddAssign};
 use std::collections::HashMap;
 use std::fmt;
 
 #[derive(Debug, Clone, Hash, PartialEq, Eq)]
-pub struct Material(String);
+pub struct Material(pub String);
 
 impl From<String> for Material {
 	fn from(s: String) -> Self {
@@ -33,6 +33,12 @@ impl Mul<f64> for MaterialRate {
 		let n_per_sec = n_per_sec * multiplier;
 
 		Self { material, n_per_sec }
+	}
+}
+
+impl AddAssign<f64> for MaterialRate {
+	fn add_assign(&mut self, other: f64) {
+		self.n_per_sec += other;
 	}
 }
 

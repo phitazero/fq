@@ -48,4 +48,25 @@ impl Node {
 			Self::Source(rate)
 		}
 	}
+
+	pub fn count_all_sources(&self, source_rates: &mut Vec<MaterialRate>) {
+		match self {
+			Node::Source(added_rate) => {
+				let rate_opt = source_rates
+					.iter_mut()
+					.find(|r| r.material == added_rate.material);
+
+				if let Some(rate) = rate_opt {
+					*rate += added_rate.n_per_sec;
+				} else {
+					source_rates.push(added_rate.clone());
+				}
+			},
+			Node::Produce(produce_node) => {
+				produce_node.children
+					.iter()
+					.for_each(|n| n.count_all_sources(source_rates));
+			},
+		}
+	}
 }

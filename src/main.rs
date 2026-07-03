@@ -32,6 +32,17 @@ fn main() -> anyhow::Result<()> {
 
 	println!("{tree}");
 
+	let mut sources = Vec::new();
+	tree.count_all_sources(&mut sources);
+
+	sources.sort_by_key(|r| r.material.0.to_lowercase());
+
+	println!("==================================================");
+
+	sources
+		.iter()
+		.for_each(|r| println!("{r}"));
+
 	Ok(())
 }
 
