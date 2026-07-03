@@ -1,4 +1,4 @@
-use crate::types::{Machine, Material, MaterialRate, Multipliers, SupplementaryDisplayInfo};
+use crate::types::{Machine, Material, MaterialRate, SupplementaryDisplayInfo};
 use crate::recipe::NormalizedRecipe;
 use std::collections::HashMap;
 
@@ -10,11 +10,11 @@ pub enum Node {
 
 #[derive(Debug)]
 pub struct ProduceNode {
-	output_rate: MaterialRate,
-	children: Vec<Node>,
-	machine: Machine,
-	n_machines: f64,
-	display_info: SupplementaryDisplayInfo,
+	pub output_rate: MaterialRate,
+	pub children: Vec<Node>,
+	pub machine: Machine,
+	pub n_machines: f64,
+	pub display_info: SupplementaryDisplayInfo,
 }
 
 impl Node {

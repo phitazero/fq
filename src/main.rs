@@ -2,6 +2,8 @@ mod parse;
 mod types;
 mod recipe;
 mod tree;
+mod utils;
+mod display;
 
 use tree::Node;
 use types::Plan;
@@ -28,7 +30,7 @@ fn main() -> anyhow::Result<()> {
 		Node::resolve(plan.constraint, &plan.recipes)
 	};
 
-	dbg!(tree);
+	println!("{tree}");
 
 	Ok(())
 }

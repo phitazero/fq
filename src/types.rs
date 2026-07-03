@@ -1,19 +1,20 @@
 use crate::recipe::NormalizedRecipe;
 use std::ops::Mul;
 use std::collections::HashMap;
+use std::fmt;
 
 #[derive(Debug, Clone, Hash, PartialEq, Eq)]
 pub struct Material(String);
 
-impl Material {
-	pub fn as_str(&self) -> &str {
-		&self.0
-	}
-}
-
 impl From<String> for Material {
 	fn from(s: String) -> Self {
 		Self(s)
+	}
+}
+
+impl fmt::Display for Material {
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+		self.0.fmt(f)
 	}
 }
 
