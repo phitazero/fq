@@ -27,7 +27,7 @@ impl Node {
 				input_rates,
 				machine,
 				n_machines,
-				display_info,
+				mut display_info,
 			} = (*recipe).clone();
 
 			let n_machines = n_machines * rate.n_per_sec;
@@ -36,6 +36,8 @@ impl Node {
 				.into_iter()
 				.map(|r| Node::resolve(r * rate.n_per_sec, recipes))
 				.collect();
+
+			display_info.n_equiv *= rate.n_per_sec;
 
 			Self::Produce(ProduceNode {
 				output_rate: rate,
