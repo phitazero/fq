@@ -69,4 +69,19 @@ impl Node {
 			},
 		}
 	}
+
+	pub fn count_source(&self, source_rate: &mut MaterialRate) {
+		match self {
+			Node::Source(added_rate) => {
+				if source_rate.material == added_rate.material {
+					*source_rate += added_rate.n_per_sec;
+				}
+			},
+			Node::Produce(produce_node) => {
+				produce_node.children
+					.iter()
+					.for_each(|n| n.count_source(source_rate));
+			},
+		}
+	}
 }

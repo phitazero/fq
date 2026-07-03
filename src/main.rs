@@ -6,7 +6,7 @@ mod utils;
 mod display;
 
 use tree::Node;
-use types::Plan;
+use types::{Plan, MaterialRate};
 use anyhow::{anyhow, Context};
 use std::io::Read;
 use std::fs;
@@ -25,7 +25,34 @@ fn main() -> anyhow::Result<()> {
 		.context("couldn't parse plan")?;
 
 	let tree = if plan.root != plan.constraint.material {
-		unimplemented!("source material constraints")
+		let unit_constraint = MaterialRate {
+			material: plan.root.clone(),
+			n_per_sec: 1.0,
+		};
+
+		let unit_tree = Node::resolve(unit_constraint, &plan.recipes);
+
+		let mut unit_constrained_source_rate = MaterialRate {
+			material: plan.constraint.material,
+			n_per_sec: 0.0,
+		};
+		unit_tree.count_source(&mut unit_constrained_source_rate);
+
+		if unit_constrained_source_rate.n_per_sec == 0.0 {
+			anyhow::bail!("constrained source material {} not required",
+				unit_constrained_source_rate.material,
+			)
+		}
+
+		let output_per_sec = plan.constraint.n_per_sec
+			/ unit_constrained_source_rate.n_per_sec;
+
+		let output_constraint = MaterialRate {
+			material: plan.root,
+			n_per_sec: output_per_sec,
+		};
+
+		Node::resolve(output_constraint, &plan.recipes)
 	} else {
 		Node::resolve(plan.constraint, &plan.recipes)
 	};
