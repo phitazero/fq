@@ -86,7 +86,7 @@ fn print_node(f: &mut Formatter<'_>, node: &Node) -> Result {
 			}
 
 			write!(f, " : {} equiv",
-				produce_node.display_info.n_equiv,
+				round_to(produce_node.display_info.n_equiv, 3),
 			)?;
 
 			write!(f, "\n")
