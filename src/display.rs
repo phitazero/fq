@@ -2,6 +2,7 @@ use crate::types::{MaterialRate, Machine};
 use crate::utils::round_to;
 use crate::tree::Node;
 use std::fmt::{self, Display, Formatter, Result};
+use colored::Colorize;
 
 impl Display for MaterialRate {
 	fn fmt(&self, f: &mut Formatter<'_>) -> Result {
@@ -66,34 +67,57 @@ fn print_tree_recursive(
 fn print_node(f: &mut Formatter<'_>, node: &Node) -> Result {
 	match node {
 		Node::Produce(produce_node) => {
-			write!(f, "{:#} : {} {}",
-				produce_node.output_rate,
-				round_to(produce_node.n_machines, 3),
-				produce_node.machine,
+			write!(f, "{} : {}",
+				format!("{:#}", produce_node.output_rate).truecolor(196, 122, 138).bold(),
+				format!("{} {}",
+					round_to(produce_node.n_machines, 3),
+					produce_node.machine,
+				).truecolor(155, 114, 176).bold()
 			)?;
 
 			let extra_mults = &produce_node.display_info.extra_mults;
 
 			if extra_mults.prod != 1.0 {
-				write!(f, " (+ s: {:.1} p: {:.1})",
-					round_to(extra_mults.speed, 2),
-					round_to(extra_mults.prod, 2),
+				write!(f, "{}",
+					format!(" (+ s: {:.1} p: {:.1})",
+						round_to(extra_mults.speed, 2),
+						round_to(extra_mults.prod, 2),
+					).truecolor(180, 140, 100)
 				)?;
 			} else if extra_mults.speed != 1.0 {
-				write!(f, " (+ s: {:.1})",
-					round_to(extra_mults.speed, 2),
+				write!(f, "{}",
+					format!(" (+ s: {:.1})",
+						round_to(extra_mults.speed, 2),
+					).truecolor(180, 140, 100)
 				)?;
 			}
 
-			write!(f, " : {} equiv",
-				round_to(produce_node.display_info.n_equiv, 3),
+			write!(f, " : {}",
+				format!("{} equiv",
+					round_to(produce_node.display_info.n_equiv, 3),
+				).truecolor(148, 118, 140).bold()
 			)?;
 
 			write!(f, "\n")
 		}
 
 		Node::Source (rate) => {
-			write!(f, "{rate:#} : [sourced]\n")
+			write!(f, "{}",
+				format!("{rate:#} : [sourced]\n").truecolor(90, 82, 96)
+			)
 		}
 	}
+}
+
+pub fn print_sources(sources: &[MaterialRate]) {
+	println!("{}",
+		"=================================================="
+			.to_string()
+			.truecolor(143, 102, 117)
+			.bold()
+	);
+
+	sources
+		.iter()
+		.for_each(|r| println!("{}", format!("{r}").truecolor(143, 102, 117).bold()));
 }

@@ -64,11 +64,7 @@ fn main() -> anyhow::Result<()> {
 
 	sources.sort_by_key(|r| r.material.0.to_lowercase());
 
-	println!("==================================================");
-
-	sources
-		.iter()
-		.for_each(|r| println!("{r}"));
+	display::print_sources(&sources);
 
 	Ok(())
 }
