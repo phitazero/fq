@@ -1,0 +1,47 @@
+%YAML 1.2
+---
+name: fq
+file_extensions:
+  - fq
+scope: source.fq
+
+contexts:
+  main:
+    - match: '^([A-Za-z_][A-Za-z0-9_]*)$'
+      scope: entity.name.fq
+    - match: '^(\d+(?:\.\d+)?)\s+([A-Za-z_][A-Za-z0-9_]*)(/)(\s*)(s|min)$'
+      captures:
+        1: constant.numeric.fq
+        2: entity.name.fq
+        3: punctuation.separator.fq
+        5: keyword.other.unit.fq
+    - match: '^(\d+(?:\.\d+)?)\s+([A-Za-z_][A-Za-z0-9_]*)\s*(<-)'
+      captures:
+        1: constant.numeric.fq
+        2: entity.name.fq
+        3: keyword.operator.fq
+      push: recipe_rhs
+
+  recipe_rhs:
+    - match: '(\d+(?:\.\d+)?)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: constant.numeric.fq
+        2: variable.parameter.fq
+    - match: '\+'
+      scope: keyword.operator.fq
+    - match: '(@)\s*(\d+(?:\.\d+)?)'
+      captures:
+        1: keyword.operator.fq
+        2: constant.numeric.fq
+    - match: '\[([A-Za-z0-9_]+)\]'
+      captures:
+        1: support.type.fq
+      push: modifiers
+    - match: '$'
+      pop: true
+
+  modifiers:
+    - match: '\d+(?:\.\d+)?'
+      scope: constant.numeric.modifier.fq
+    - match: '$'
+      pop: true
