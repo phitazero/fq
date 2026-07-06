@@ -80,14 +80,14 @@ fn print_node(f: &mut Formatter<'_>, node: &Node) -> Result {
 			if extra_mults.prod != 1.0 {
 				write!(f, "{}",
 					format!(" (+ s: {:.1} p: {:.1})",
-						round_to(extra_mults.speed, 2),
-						round_to(extra_mults.prod, 2),
+						extra_mults.speed,
+						extra_mults.prod,
 					).truecolor(180, 140, 100)
 				)?;
 			} else if extra_mults.speed != 1.0 {
 				write!(f, "{}",
 					format!(" (+ s: {:.1})",
-						round_to(extra_mults.speed, 2),
+						extra_mults.speed,
 					).truecolor(180, 140, 100)
 				)?;
 			}
